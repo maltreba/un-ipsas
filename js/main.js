@@ -6,103 +6,30 @@
   'use strict';
 
   // ----------------------------------------------------------------
-  // Active nav highlighting
+  // Active nav highlighting based on current page filename
   // ----------------------------------------------------------------
   function setActiveNav() {
     var filename = window.location.pathname.split('/').pop() || 'index.html';
-    if (filename === '') filename = 'index.html';
+    if (!filename || filename === '') filename = 'index.html';
 
     var links = document.querySelectorAll('.sidebar nav a');
     links.forEach(function (link) {
-      var href = link.getAttribute('href');
-      var linkFile = href ? href.split('/').pop() : '';
+      var href = link.getAttribute('href') || '';
+      var linkFile = href.split('/').pop();
       var li = link.parentElement;
 
       if (linkFile === filename) {
         li.classList.add('active');
-        // Scroll active item into view within sidebar
+        // Ensure the active link is visible in the sidebar
         setTimeout(function () {
-          link.scrollIntoView({ block: 'nearest' });
-        }, 100);
+          link.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }, 150);
       }
     });
   }
 
   // ----------------------------------------------------------------
-  // Keyboard accessibility: Enter key on cards
-  // ----------------------------------------------------------------
-  function initCardKeyboard() {
-    var cards = document.querySelectorAll('.card');
-    cards.forEach(function (card) {
-      card.setAttribute('tabindex', '0');
-      card.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          var href = card.getAttribute('data-href') || card.href;
-          if (href) window.location.href = href;
-        }
-      });
-    });
-  }
-
-  // ----------------------------------------------------------------
-  // Smooth scroll for anchor links within the page
-  // ----------------------------------------------------------------
-  function initSmoothScroll() {
-    var anchors = document.querySelectorAll('a[href^="#"]');
-    anchors.forEach(function (anchor) {
-      anchor.addEventListener('click', function (e) {
-        var target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth' });
-        }
-      });
-    });
-  }
-
-  // ----------------------------------------------------------------
-  // Mobile sidebar toggle
-  // ----------------------------------------------------------------
-  function initMobileSidebar() {
-    var toggleBtn = document.getElementById('sidebar-toggle');
-    var sidebar = document.querySelector('.sidebar');
-    if (!toggleBtn || !sidebar) return;
-
-    toggleBtn.addEventListener('click', function () {
-      sidebar.classList.toggle('sidebar-open');
-      var isOpen = sidebar.classList.contains('sidebar-open');
-      toggleBtn.setAttribute('aria-expanded', String(isOpen));
-    });
-  }
-
-  // ----------------------------------------------------------------
-  // Add "last updated" date to footer
-  // ----------------------------------------------------------------
-  function initFooterDate() {
-    var el = document.getElementById('footer-year');
-    if (el) el.textContent = new Date().getFullYear();
-  }
-
-  // ----------------------------------------------------------------
-  // Collapsible sidebar sections
-  // ----------------------------------------------------------------
-  function initCollapsibleSidebar() {
-    var headers = document.querySelectorAll('.sidebar-section-toggle');
-    headers.forEach(function (header) {
-      header.style.cursor = 'pointer';
-      header.addEventListener('click', function () {
-        var target = this.nextElementSibling;
-        if (!target) return;
-        var isHidden = target.style.display === 'none';
-        target.style.display = isHidden ? '' : 'none';
-        this.setAttribute('aria-expanded', String(isHidden));
-      });
-    });
-  }
-
-  // ----------------------------------------------------------------
-  // Table of contents generation (optional, for long pages)
+  // Table of contents (auto-generated from h2 headings)
   // ----------------------------------------------------------------
   function buildTOC() {
     var tocContainer = document.getElementById('auto-toc');
@@ -112,7 +39,7 @@
     if (headings.length < 2) return;
 
     var ul = document.createElement('ul');
-    ul.style.cssText = 'padding-left:18px;font-size:0.875rem;line-height:1.8;';
+    ul.style.cssText = 'padding-left:18px;font-size:0.875rem;line-height:2;margin:8px 0;';
 
     headings.forEach(function (h, i) {
       if (!h.id) h.id = 'section-' + (i + 1);
@@ -121,6 +48,9 @@
       a.href = '#' + h.id;
       a.textContent = h.textContent;
       a.style.color = 'var(--un-dark-blue)';
+      a.style.textDecoration = 'none';
+      a.addEventListener('mouseenter', function () { this.style.textDecoration = 'underline'; });
+      a.addEventListener('mouseleave', function () { this.style.textDecoration = 'none'; });
       li.appendChild(a);
       ul.appendChild(li);
     });
@@ -129,16 +59,92 @@
   }
 
   // ----------------------------------------------------------------
-  // Init
+  // Smooth scroll for anchor links
+  // ----------------------------------------------------------------
+  function initSmoothScroll() {
+    document.addEventListener('click', function (e) {
+      var anchor = e.target.closest('a[href^="#"]');
+      if (!anchor) return;
+      var targetId = anchor.getAttribute('href');
+      var target = document.querySelector(targetId);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+
+  // ----------------------------------------------------------------
+  // Collapsible sidebar sections (click .sidebar-section-title to toggle)
+  // ----------------------------------------------------------------
+  function initCollapsibleSidebar() {
+    var headers = document.querySelectorAll('.sidebar-section-title.collapsible');
+    headers.forEach(function (header) {
+      header.style.cursor = 'pointer';
+      var target = header.nextElementSibling;
+      if (!target) return;
+      header.addEventListener('click', function () {
+        var hidden = target.style.display === 'none';
+        target.style.display = hidden ? '' : 'none';
+        header.setAttribute('aria-expanded', String(hidden));
+        // Toggle indicator
+        var indicator = header.querySelector('.toggle-indicator');
+        if (indicator) indicator.textContent = hidden ? '▾' : '▸';
+      });
+    });
+  }
+
+  // ----------------------------------------------------------------
+  // Footer year
+  // ----------------------------------------------------------------
+  function initFooterYear() {
+    var el = document.getElementById('footer-year');
+    if (el) el.textContent = new Date().getFullYear();
+  }
+
+  // ----------------------------------------------------------------
+  // Highlight current section in table of contents on scroll
+  // ----------------------------------------------------------------
+  function initScrollSpy() {
+    var tocLinks = document.querySelectorAll('#auto-toc a');
+    if (!tocLinks.length) return;
+
+    var sections = [];
+    tocLinks.forEach(function (link) {
+      var id = link.getAttribute('href').replace('#', '');
+      var el = document.getElementById(id);
+      if (el) sections.push({ el: el, link: link });
+    });
+
+    var lastActive = null;
+
+    function onScroll() {
+      var scrollY = window.scrollY + 120;
+      var current = null;
+      sections.forEach(function (s) {
+        if (s.el.offsetTop <= scrollY) current = s;
+      });
+      if (current && current !== lastActive) {
+        if (lastActive) lastActive.link.style.fontWeight = '';
+        current.link.style.fontWeight = 'bold';
+        current.link.style.color = 'var(--un-dark-blue)';
+        lastActive = current;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  // ----------------------------------------------------------------
+  // Init on DOM ready
   // ----------------------------------------------------------------
   document.addEventListener('DOMContentLoaded', function () {
     setActiveNav();
-    initCardKeyboard();
-    initSmoothScroll();
-    initMobileSidebar();
-    initFooterDate();
-    initCollapsibleSidebar();
     buildTOC();
+    initSmoothScroll();
+    initCollapsibleSidebar();
+    initFooterYear();
+    initScrollSpy();
   });
 
 })();

@@ -1,4 +1,4 @@
-/* UN IPSAS Finance Manual - Stylesheet */
+/* UN IPSAS Finance Manual - Main Stylesheet */
 
 :root {
   --un-blue: #009EDB;
@@ -17,21 +17,17 @@ body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
   color: var(--text-dark);
-  background: #f9f9f9;
+  background: #eef0f3;
 }
 
-/* ============================================================
-   PAGE WRAPPER
-   ============================================================ */
+/* ---- PAGE WRAPPER ---- */
 .page-wrapper {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
 
-/* ============================================================
-   HEADER
-   ============================================================ */
+/* ---- HEADER ---- */
 header {
   background: var(--un-dark-blue);
   color: white;
@@ -60,21 +56,17 @@ header {
 
 .site-title p {
   font-size: 0.8rem;
-  margin: 0;
+  margin: 2px 0 0 0;
   opacity: 0.85;
 }
 
-/* ============================================================
-   CONTENT WRAPPER (sidebar + main)
-   ============================================================ */
+/* ---- CONTENT WRAPPER ---- */
 .content-wrapper {
   display: flex;
   flex: 1;
 }
 
-/* ============================================================
-   SIDEBAR
-   ============================================================ */
+/* ---- SIDEBAR ---- */
 .sidebar {
   width: 260px;
   min-width: 260px;
@@ -87,7 +79,18 @@ header {
 }
 
 .sidebar-inner {
-  padding-bottom: 20px;
+  padding-bottom: 30px;
+}
+
+.sidebar-section-title {
+  background: #e8edf3;
+  padding: 8px 20px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  border-bottom: 1px solid #d8dde3;
 }
 
 .sidebar nav ul {
@@ -121,37 +124,30 @@ header {
 .sidebar nav li.chapter-header {
   background: #f0f0f0;
   padding: 8px 20px;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: bold;
   color: #666;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   border-bottom: 1px solid #e0e0e0;
 }
 
-.sidebar nav li.section-home a {
-  font-weight: bold;
-  color: var(--un-dark-blue);
-}
-
-/* ============================================================
-   MAIN CONTENT
-   ============================================================ */
+/* ---- MAIN CONTENT ---- */
 .main-content {
   flex: 1;
   padding: 30px 40px;
   max-width: 900px;
   background: white;
-  min-height: 100%;
+  min-height: calc(100vh - 74px - 52px);
 }
 
 .main-content h1 {
   color: var(--un-dark-blue);
   font-size: 1.75rem;
-  border-bottom: 2px solid var(--un-blue);
+  border-bottom: 3px solid var(--un-blue);
   padding-bottom: 10px;
   margin-top: 0;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .main-content h2 {
@@ -174,6 +170,7 @@ header {
   line-height: 1.7;
   margin-bottom: 14px;
   font-size: 0.95rem;
+  color: #444;
 }
 
 .main-content ul,
@@ -182,28 +179,52 @@ header {
   line-height: 1.7;
   margin-bottom: 14px;
   padding-left: 24px;
+  color: #444;
 }
 
 .main-content li {
   margin-bottom: 5px;
 }
 
-/* ============================================================
-   CHAPTER INTRO BOX
-   ============================================================ */
+/* ---- INTRO BOX ---- */
 .chapter-intro {
   background: var(--un-light-blue);
   border-left: 4px solid var(--un-blue);
   padding: 16px 20px;
-  border-radius: 2px;
+  border-radius: 0 4px 4px 0;
   margin-bottom: 28px;
   font-size: 0.95rem;
   line-height: 1.7;
+  color: #333;
 }
 
-/* ============================================================
-   TABLES
-   ============================================================ */
+/* ---- CALLOUT BOXES ---- */
+.callout {
+  background: #fff8e1;
+  border-left: 4px solid #ffc107;
+  padding: 14px 18px;
+  margin: 20px 0;
+  border-radius: 0 4px 4px 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.callout-blue {
+  background: var(--un-light-blue);
+  border-left-color: var(--un-blue);
+}
+
+.callout strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #7a5d00;
+}
+
+.callout-blue strong {
+  color: var(--un-dark-blue);
+}
+
+/* ---- TABLES ---- */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -211,39 +232,41 @@ table {
   font-size: 0.875rem;
 }
 
-thead {
-  background: var(--un-dark-blue);
-  color: white;
+table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: bold;
+  color: var(--un-dark-blue);
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  padding: 0 0 6px 0;
 }
 
 thead th {
+  background: var(--un-dark-blue);
+  color: white;
   padding: 10px 14px;
   text-align: left;
   font-weight: bold;
   font-size: 0.85rem;
 }
 
-tbody tr:nth-child(odd) {
-  background: #f9f9f9;
-}
-
-tbody tr:nth-child(even) {
-  background: white;
-}
-
 tbody td {
   padding: 9px 14px;
   border-bottom: 1px solid #eee;
   vertical-align: top;
+  line-height: 1.5;
 }
 
-tbody tr:hover {
+tbody tr:nth-child(odd) td {
+  background: #f9f9f9;
+}
+
+tbody tr:hover td {
   background: var(--un-light-blue);
 }
 
-/* ============================================================
-   CHAPTER NAVIGATION (bottom)
-   ============================================================ */
+/* ---- CHAPTER NAVIGATION ---- */
 .chapter-nav {
   display: flex;
   justify-content: space-between;
@@ -261,26 +284,15 @@ tbody tr:hover {
   text-decoration: none;
   border-radius: 3px;
   font-size: 0.875rem;
+  font-weight: bold;
   transition: background 0.15s;
 }
 
 .chapter-nav a:hover {
-  background: var(--un-blue);
+  background: #003a72;
 }
 
-.chapter-nav .disabled {
-  background: #ccc;
-  cursor: default;
-  pointer-events: none;
-}
-
-.chapter-nav-spacer {
-  flex: 1;
-}
-
-/* ============================================================
-   CHAPTER CARDS (homepage)
-   ============================================================ */
+/* ---- CHAPTER CARDS (homepage) ---- */
 .chapter-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -301,16 +313,16 @@ tbody tr:hover {
 
 .card:hover {
   border-color: var(--un-blue);
-  box-shadow: 0 2px 12px rgba(0, 158, 219, 0.15);
+  box-shadow: 0 4px 14px rgba(0, 79, 151, 0.12);
   transform: translateY(-2px);
 }
 
 .card-number {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: bold;
   color: var(--un-blue);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   margin-bottom: 6px;
 }
 
@@ -327,32 +339,7 @@ tbody tr:hover {
   line-height: 1.5;
 }
 
-/* ============================================================
-   CALLOUT / INFO BOXES
-   ============================================================ */
-.callout {
-  background: #fff8e1;
-  border-left: 4px solid #ffc107;
-  padding: 14px 18px;
-  margin: 20px 0;
-  border-radius: 2px;
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
-.callout-blue {
-  background: var(--un-light-blue);
-  border-left: 4px solid var(--un-blue);
-}
-
-.callout-green {
-  background: #e8f5e9;
-  border-left: 4px solid #4caf50;
-}
-
-/* ============================================================
-   FOOTER
-   ============================================================ */
+/* ---- FOOTER ---- */
 footer {
   background: var(--un-dark-blue);
   color: white;
@@ -361,8 +348,8 @@ footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
   flex-wrap: wrap;
+  gap: 8px;
 }
 
 footer a {
@@ -375,10 +362,28 @@ footer a:hover {
   text-decoration: underline;
 }
 
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-@media (max-width: 768px) {
+/* ---- BREADCRUMB ---- */
+.breadcrumb {
+  font-size: 0.8rem;
+  color: #888;
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--un-blue);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb span {
+  margin: 0 5px;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 820px) {
   .content-wrapper {
     flex-direction: column;
   }
@@ -389,21 +394,18 @@ footer a:hover {
     position: static;
     height: auto;
     border-right: none;
-    border-bottom: 1px solid var(--un-border);
+    border-bottom: 2px solid var(--un-border);
+    max-height: 260px;
+    overflow-y: auto;
   }
 
   .main-content {
     padding: 20px 18px;
+    min-height: unset;
   }
 
   .chapter-cards {
-    grid-template-columns: 1fr;
-  }
-
-  .chapter-nav {
-    flex-direction: column;
-    gap: 12px;
-    align-items: flex-start;
+    grid-template-columns: 1fr 1fr;
   }
 
   header {
@@ -412,10 +414,34 @@ footer a:hover {
 }
 
 @media (max-width: 480px) {
+  .chapter-cards {
+    grid-template-columns: 1fr;
+  }
+
   .site-title h1 {
     font-size: 1rem;
   }
+
   .main-content h1 {
     font-size: 1.4rem;
+  }
+
+  .chapter-nav {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+}
+
+@media print {
+  .sidebar, header, footer, .chapter-nav {
+    display: none;
+  }
+  .main-content {
+    max-width: 100%;
+    padding: 0;
+  }
+  body {
+    background: white;
   }
 }

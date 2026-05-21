@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 2 – Umoja Coding Block Elements | UN IPSAS Finance Manual</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header>
+    <a href="index.html" style="display:flex;align-items:center;gap:15px;text-decoration:none;color:white;">
+      <svg class="un-emblem" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-label="UN Emblem">
+        <circle cx="50" cy="50" r="48" fill="none" stroke="white" stroke-width="3"/>
+        <ellipse cx="50" cy="50" rx="25" ry="48" fill="none" stroke="white" stroke-width="2"/>
+        <ellipse cx="50" cy="50" rx="10" ry="48" fill="none" stroke="white" stroke-width="2"/>
+        <line x1="2" y1="50" x2="98" y2="50" stroke="white" stroke-width="2"/>
+        <line x1="10" y1="25" x2="90" y2="25" stroke="white" stroke-width="1.5"/>
+        <line x1="10" y1="75" x2="90" y2="75" stroke="white" stroke-width="1.5"/>
+        <line x1="50" y1="2" x2="50" y2="98" stroke="white" stroke-width="2"/>
+        <path d="M 15 15 Q 50 30 85 15" fill="none" stroke="white" stroke-width="1.5"/>
+        <path d="M 15 85 Q 50 70 85 85" fill="none" stroke="white" stroke-width="1.5"/>
+      </svg>
+      <div class="site-title">
+        <h1>UN IPSAS Finance Manual</h1>
+        <p>United Nations &bull; Department of Management Strategy, Policy and Compliance</p>
+      </div>
+    </a>
+  </header>
+
+  <div class="content-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <nav aria-label="Chapter Navigation">
+          <ul>
+            <li><a href="index.html">&#8962; Home</a></li>
+            <li class="chapter-header">Chapters</li>
+            <li><a href="Chapter1.html">Chapter 1 &ndash; Introduction</a></li>
+            <li><a href="Chapter2.html">Chapter 2 &ndash; Umoja Coding Block Elements</a></li>
+            <li><a href="Chapter3.html">Chapter 3 &ndash; Revenue from Non-Exchange Transactions</a></li>
+            <li><a href="Chapter4.html">Chapter 4 &ndash; Revenue from Exchange Transactions</a></li>
+            <li><a href="Chapter5.html">Chapter 5 &ndash; Expenses and Payables</a></li>
+            <li><a href="Chapter6.html">Chapter 6 &ndash; Employee Benefits</a></li>
+            <li><a href="Chapter7.html">Chapter 7 &ndash; Financial Instruments</a></li>
+            <li><a href="Chapter8.html">Chapter 8 &ndash; Property, Plant and Equipment</a></li>
+            <li><a href="Chapter9.html">Chapter 9 &ndash; Intangible Assets</a></li>
+            <li><a href="Chapter10.html">Chapter 10 &ndash; Inventory</a></li>
+            <li><a href="Chapter11.html">Chapter 11 &ndash; Leases</a></li>
+            <li><a href="Chapter12.html">Chapter 12 &ndash; Investment Property</a></li>
+            <li><a href="Chapter13.html">Chapter 13 &ndash; Accounts Receivable</a></li>
+            <li><a href="Chapter14.html">Chapter 14 &ndash; Cash and Cash Equivalents</a></li>
+            <li><a href="Chapter15.html">Chapter 15 &ndash; Provisions, Contingent Liabilities and Assets</a></li>
+            <li><a href="Chapter16.html">Chapter 16 &ndash; Presentation of Financial Statements</a></li>
+            <li><a href="Chapter17.html">Chapter 17 &ndash; Budget Reporting</a></li>
+            <li><a href="Chapter18.html">Chapter 18 &ndash; General Ledger</a></li>
+            <li class="chapter-header">Guidance</li>
+            <li><a href="CorpGuid.html">Corporate Guidance</a></li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>&rsaquo;</span> Chapter 2</div>
+      <h1>Chapter 2 &ndash; Umoja Coding Block Elements</h1>
+
+      <div class="chapter-intro">
+        The Umoja coding block is the structured set of data elements used to classify, record, and
+        report every financial transaction in the Umoja SAP ERP system. Understanding the coding block
+        is essential for ensuring that transactions are correctly posted, attributed, and reported for
+        both management and IPSAS financial reporting purposes.
+      </div>
+
+      <div id="auto-toc" style="background:#f9f9f9;border:1px solid #ddd;padding:14px 18px;margin-bottom:24px;border-radius:4px;">
+        <strong style="color:#004F97;font-size:0.9rem;">Contents</strong>
+      </div>
+
+      <h2>2.1 Overview of the Coding Block</h2>
+      <p>
+        The Umoja coding block is a combination of account assignment objects that together define the
+        full financial and managerial classification of a transaction. When any financial document is
+        posted in Umoja – whether an invoice, journal entry, payment, or goods receipt – the system
+        requires certain coding block elements to be populated. This data drives the general ledger
+        accounts that are updated, the cost allocations that are made, and the reports that are generated.
+      </p>
+      <p>
+        The coding block underpins both the IPSAS financial statements and the UN's internal management
+        reporting. It is designed to reflect the UN's organisational structure, funding arrangements,
+        and programme delivery frameworks simultaneously.
+      </p>
+
+      <h2>2.2 Key Coding Block Elements</h2>
+
+      <h3>Fund</h3>
+      <p>
+        The Fund element is one of the most important coding block elements. It represents the source of
+        financing for a given transaction. Funds are used in Umoja to segregate financial resources by
+        their origin and associated terms and conditions. In IPSAS terms, the fund determines the
+        financial statement presentation for certain categories of assets and liabilities, particularly
+        where funds are restricted.
+      </p>
+      <p>
+        The UN operates with several categories of funds, including the regular budget (funded by assessed
+        contributions), extrabudgetary funds (funded by voluntary contributions), peacekeeping funds, and
+        trust funds established for specific purposes. Each transaction must be assigned to the
+        appropriate fund to ensure proper segregation of resources and accurate reporting.
+      </p>
+
+      <h3>Grant</h3>
+      <p>
+        The Grant element is used for transactions funded by specific donor contributions that carry
+        conditions or restrictions. Grants are tracked separately from unrestricted funds and are subject
+        to donor reporting requirements. The Grant coding element links the transaction to a specific
+        grant master record in Umoja, which holds information about the donor, the grant period, the
+        maximum amount, and any spending restrictions.
+      </p>
+      <p>
+        From an IPSAS perspective, the grant element is important for determining whether a condition
+        is attached to a contribution, which in turn affects the timing of revenue recognition under
+        IPSAS 23 (Revenue from Non-Exchange Transactions).
+      </p>
+
+      <h3>Business Area</h3>
+      <p>
+        The Business Area element represents an organisational unit within the UN for which separate
+        financial statements can be produced. Business areas are used to generate segment-level financial
+        reporting and enable the UN to report on the financial position and performance of distinct
+        operational areas, such as headquarters departments, field missions, or peacekeeping operations.
+      </p>
+
+      <h3>Cost Centre</h3>
+      <p>
+        The Cost Centre is a management accounting element that represents an organisational unit
+        responsible for incurring costs. Cost centres are used in the Controlling (CO) module of Umoja
+        to accumulate costs by department, section, or function for management reporting purposes. Each
+        cost centre is linked to a Business Area and a Functional Area, enabling multi-dimensional
+        analysis of expenditure.
+      </p>
+
+      <h3>WBS Element</h3>
+      <p>
+        The Work Breakdown Structure (WBS) Element is a project-level coding element used to track costs
+        and revenues associated with a specific project or activity. WBS elements are hierarchically
+        structured and are used primarily for the management of extrabudgetary projects, trust fund
+        activities, and special projects. They enable detailed tracking of budgets, obligations, and
+        expenditures at the project level.
+      </p>
+
+      <h3>Functional Area</h3>
+      <p>
+        The Functional Area element classifies transactions by the type of function being performed,
+        such as political affairs, humanitarian assistance, peacekeeping, or administration. Functional
+        areas are used for budget and financial reporting purposes and enable the UN to present
+        expenditure by major programme area. This classification is particularly important for the
+        Statement of Financial Performance presented in the annual financial statements.
+      </p>
+
+      <h2>2.3 Coding Block in Practice</h2>
+      <p>
+        When processing a transaction in Umoja, the combination of coding block elements must be valid –
+        that is, the system checks that the selected combination of Fund, Business Area, Cost Centre,
+        WBS Element, and other elements is permissible. Invalid combinations will generate error messages
+        that prevent the transaction from being posted.
+      </p>
+      <p>
+        The correct population of coding block elements is critical because it determines:
+      </p>
+      <ul>
+        <li>Which general ledger accounts are updated and which financial statements are affected;</li>
+        <li>How costs are attributed for management reporting and budget monitoring;</li>
+        <li>Whether donor reporting obligations are captured and met;</li>
+        <li>How transactions are consolidated into the UN's IPSAS financial statements; and</li>
+        <li>Whether audit trails are complete and traceable.</li>
+      </ul>
+
+      <table>
+        <caption>Summary of Umoja Coding Block Elements</caption>
+        <thead>
+          <tr>
+            <th>Element</th>
+            <th>SAP Module</th>
+            <th>Primary Purpose</th>
+            <th>Mandatory?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Fund</td><td>FM (Funds Management)</td><td>Source of financing / budget control</td><td>Yes</td></tr>
+          <tr><td>Grant</td><td>GM (Grants Management)</td><td>Donor-restricted contribution tracking</td><td>Where applicable</td></tr>
+          <tr><td>Business Area</td><td>FI (Finance)</td><td>Organisational segment reporting</td><td>Yes</td></tr>
+          <tr><td>Cost Centre</td><td>CO (Controlling)</td><td>Departmental cost management</td><td>Where applicable</td></tr>
+          <tr><td>WBS Element</td><td>PS (Project System)</td><td>Project and activity cost tracking</td><td>Where applicable</td></tr>
+          <tr><td>Functional Area</td><td>FM / FI</td><td>Programme classification for reporting</td><td>Yes</td></tr>
+          <tr><td>GL Account</td><td>FI</td><td>IPSAS balance sheet / P&amp;L classification</td><td>Yes</td></tr>
+          <tr><td>Cost Object</td><td>CO</td><td>Internal order / service cost tracking</td><td>Where applicable</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Important:</strong> Incorrect population of coding block elements is a common source of
+        financial reporting errors. Staff responsible for processing transactions in Umoja should ensure
+        they understand the purpose of each element and use approved coding combinations.
+      </div>
+
+      <div class="chapter-nav">
+        <a href="Chapter1.html">&#8592; Chapter 1 &ndash; Introduction</a>
+        <a href="Chapter3.html">Chapter 3 &ndash; Revenue from Non-Exchange Transactions &#8594;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <span>&copy; <span id="footer-year">2025</span> United Nations. All rights reserved.</span>
+    <span>Department of Management Strategy, Policy and Compliance &bull; Accounts Division</span>
+  </footer>
+
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
